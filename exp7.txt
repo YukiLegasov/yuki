@@ -1,172 +1,81 @@
-index.html file 
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Login Page</title>
+    <title>Array Objects</title>
 </head>
-
 <body>
+    <h1>Array Objects</h1>
+    <br>
+    <label for="fields">Enter the object fields separated by space: </label>
+    <input type="text" name="fields" id="fields"/>
+    <br><br>
+    <button type="submit" onclick="addArrayFields()">Submit</button>
+    <h4 style="color: red " id="arrFields">Array Object : ? </h4>
+    <br>
+  
+    <h2>Enter Values in Array Object</h2>
+    <br>
+    <label for="arrval">Enter the values sequentially in array object separated by space : </label>
+    <input type="text" name="arrval" id="arrval"/>
+    <br><br>
+    <button type="submit" onclick="addArrayValues()">Add</button>
+    <h4 style="color: red " id="arrObj">Array Object : ? </h4>
+    <br>
 
-<form action="Login" method="post">
+    <h2>Check if Object is an Array</h2>
+    <br>
+    <button type="submit" onclick="checkArrayObject()">Check</button>
+    <h4 style="color: red " id="arrChk">Object? </h4>
+    <br>  
 
-<h1>Login</h1>
+    <script type="text/javascript">
 
-<label>Username</label>
-<input type="text" name="username">
-<br><br>
-<label>Password</label>
-<input type="password" name="password">
+        var arrobj;
+        function addArrayFields(){
+            var af = document.getElementById('fields').value;
+            var arr = af.split(' ');
+            var x = '';
+            for(i=0; i<arr.length; i++){
+                x += arr[i] + " : " + " , ";
+            }
+            arrobj = [{x}];
+            let str = "";
+            for (let i in arrobj) {
+                str += Object.values(arrobj[i]) + " ";
+            };
 
-<br><br>
+            document.getElementById('arrFields').innerHTML = "Array Object : " + str;
+        }
+   
+        function addArrayValues(){
+            var af = document.getElementById('fields').value;
+            var av = document.getElementById('arrval').value;
+            var arrf = af.split(' ');
+            var arrv = av.split(' ');
+            var x = '';
+            for(i=0; i<arrf.length; i++){
+                x += arrf[i] + " : " + arrv[i] + ", ";
+            }
+            var obj = {x};
+            arrobj.push(obj);
+            let str = "";
+            for (let i in arrobj) {
+                str += Object.values(arrobj[i]) + " ";
+            };
+            document.getElementById('arrObj').innerHTML = "Array Object : " + str;
+        }
 
-<input type="submit" value="Login">
+        function checkArrayObject(){
 
-</form>
+            if(Array.isArray(arrobj)){
+                document.getElementById('arrChk').innerHTML = "Array Object : " + arrobj;
+            }
+            else{
+                document.getElementById('arrChk').innerHTML = "Given Object is not an Array";
+            }
+        }
+
+    </script>
 
 </body>
 </html>
-
-login.java file
- 
-import jakarta.servlet.ServletException;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-
-import java.io.IOException;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-
-@WebServlet("/Login")
-
-public class Login extends HttpServlet {
-
-    private static final long serialVersionUID = 1L;
-
-    public Login() {
-
-        super();
-    }
-
-    protected void doPost(HttpServletRequest request,
-                          HttpServletResponse response)
-            throws ServletException, IOException {
-
-        response.setContentType("text/html");
-
-        String username =
-                request.getParameter("username");
-
-        String password =
-                request.getParameter("password");
-
-        System.out.println("Client : "
-                + username + " " + password);
-
-        response.getWriter().println(
-                "Client : " + username + " " + password);
-
-        UserDao ud = new UserDao();
-
-        ResultSet rs = ud.readUser(username);
-
-        try {
-
-            if(rs.next()) {
-
-                System.out.println(
-                        "Server : "
-                                + rs.getString(1)
-                                + " "
-                                + rs.getString(2));
-
-                response.getWriter().println(
-                        "<br>Server : "
-                                + rs.getString(1)
-                                + " "
-                                + rs.getString(2));
-
-            }
-
-            else {
-
-                response.getWriter().println(
-                        "<br>User Not Found");
-            }
-
-        }
-
-        catch (SQLException e) {
-
-            e.printStackTrace();
-        }
-    }
-}
-
-
-userDeo.java file
-
-import java.sql.*;
-
-public class UserDao {
-
-    public ResultSet readUser(String str) {
-
-        ResultSet rs = null;
-
-        try {
-
-            String driver =
-                    "com.mysql.cj.jdbc.Driver";
-
-            String url =
-                    "jdbc:mysql://localhost:3306/college";
-
-            String user = "root";
-
-            String pass = "root123";
-
-            String query =
-                    "SELECT * FROM logindata WHERE username=?";
-
-            Class.forName(driver);
-
-            Connection con =
-                    DriverManager.getConnection(
-                            url, user, pass);
-
-            PreparedStatement pstmt =
-                    con.prepareStatement(query);
-
-            pstmt.setString(1, str);
-
-            rs = pstmt.executeQuery();
-
-        }
-
-        catch(Exception e) {
-
-            e.printStackTrace();
-        }
-
-        return rs;
-    }
-}
-
-
-Mysql code
-
-CREATE DATABASE college;
-
-USE college;
-
-CREATE TABLE logindata(
-   username VARCHAR(20),
-   password VARCHAR(20)
-);
-
-INSERT INTO logindata
-VALUES('admin','123');
