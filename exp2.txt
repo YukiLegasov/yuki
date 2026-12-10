@@ -1,54 +1,35 @@
-package exp2;
-import java.awt.*;
-import java.awt.event.*;
-public class exp2 extends Frame implements MouseListener {
- private static final long serialVersionUID = 1L;
- String str;
- TextField tf;
- exp2() {
- setTitle("Mouse Action");
- setSize(600, 300);
- setLayout(new FlowLayout());
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Multiplication Table</title>
+</head>
+<body>
+    <h2>Table of Given Number</h2>
+    <label for="num">Enter the number : </label>
+    <input type="number" name="num" id="number"/>
 
- tf = new TextField("Mouse Event");
- tf.setPreferredSize(new Dimension(200, 30));
- add(tf);
+    <button type="submit" onclick="computeTable()">Generate Table</button>
+    <h4 style="color: red ">Table for number : <span id = "here">?</span></h4>
+    <br>
+    <h4 id="table" style="color: red "></h4>   
 
- addMouseListener(this);
- setVisible(true);
+    <script type="text/javascript">
+        function computeTable(){
+            var i = 0;
+            var tbl = [];
+            var n = parseInt(document.getElementById('number').value);
+            document.getElementById("here").innerHTML = n;
+            for(i = 1; i <= 10; i++){
+                //document.write(n + " x " + i + " = " + n*i + "<br>");  //working but on new page
+                var x = "<br>" + "     " + n + " x " + i + " = " + n*i ;
+                tbl[i-1] = x; 
+            }
 
- addWindowListener(new WindowAdapter() {
- public void windowClosing(WindowEvent e) {
- dispose();
- }
- });
- }
- @Override
- public void mouseClicked(MouseEvent e) {
- str = "Mouse Clicked";
- tf.setText(str);
- }
- @Override
- public void mouseEntered(MouseEvent e) {
- str = "Mouse Entered";
- tf.setText(str);
- }
- @Override
- public void mouseExited(MouseEvent e) {
- str = "Mouse Exited";
- tf.setText(str);
- }
- @Override
- public void mousePressed(MouseEvent e) {
- str = "Mouse Button Pressed";
- tf.setText(str);
- }
- @Override
- public void mouseReleased(MouseEvent e) {
- str = "Mouse Button Released";
- tf.setText(str);
- }
- public static void main(String[] args) {
- new exp2();
- }
-}
+            document.getElementById("table").innerHTML = tbl;
+                
+        }
+
+    </script>
+     
+</body>
+</html>
