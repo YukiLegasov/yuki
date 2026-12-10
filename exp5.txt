@@ -1,65 +1,42 @@
-1. ///MyClient.java
-package exp5;
-import java.rmi.*;
-import java.util.Scanner;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Timer in JS</title>
+</head>
+<body>
 
-public class MyClient {
-    public static void main(String[] args) throws Exception {
-
+    <h2>Countdown Timer</h2>
+    
+    <input type="datetime-local" name="" id="timer">
+    <button onclick="startTimer()">Start Timer</button>
+    
+    <h3 id="result"></h3>
+    
+    <script type="text/javascript">
+        function startTimer() {
+        let x = setInterval(function () {
+        let countDownDate = document.getElementById("timer").value;
+        let timer = new Date(countDownDate);
+        let now = new Date().getTime();
         
-       
-        Pallin obj = (Pallin) Naming.lookup("rmi://localhost:1099/PAL");
-
-        Scanner sc = new Scanner(System.in);
-        System.out.print("Enter string: ");
-        String s = sc.nextLine();
-
-        if (obj.check(s))
-            System.out.println(s + " is a Palindrome");
-        else
-            System.out.println(s + " is NOT a Palindrome");
-    }
-}
-
-
-2.//MyServer.java
-package exp5;
-import java.rmi.*;
-import java.rmi.registry.*;
-
-public class MyServer {
-    public static void main(String[] args) throws Exception {
-        PallinRemote obj = new PallinRemote(); 
-        Registry r = LocateRegistry.createRegistry(1099);
-        r.rebind("PAL", obj);                   
-        System.out.println("Server Started");
-    }
-}
-
-
-3.//PallinRemote
-
-package saks;
-import java.rmi.*;
-import java.rmi.server.*;
-
-
-public class PallinRemote extends UnicastRemoteObject implements Pallin {
-
-    PallinRemote() throws RemoteException { super(); }
-    public boolean check(String s) throws RemoteException {
-        String rev = new StringBuilder(s).reverse().toString();
-        return s.equalsIgnoreCase(rev);
-    }
-}
-
-4.//Pallin
-
-package exp5;
-import java.rmi.*;
-public interface Pallin extends Remote {
-    boolean check(String s) throws RemoteException;
-}
-
-// cd C:\Users\xyz\eclipse-workspace\exp5
-//java exp5.MyClient
+        let distance = timer - now;
+        
+        let days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        let hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        document.getElementById("result").innerHTML = ` Timer will end in
+        ${days} d : ${hours} h : ${minutes} m : ${seconds} s`;
+        
+        if (distance < 0) {
+        clearInterval(x);
+        document.getElementById("result").innerHTML = "EXPIRED";
+        }
+        }, 1000);}
+        
+    </script>
+</body>
+</html>
