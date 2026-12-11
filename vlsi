@@ -1,0 +1,34 @@
+
+1. Half Adder
+library IEEE; use IEEE.STD_LOGIC_1164.ALL; use IEEE.STD_LOGIC_ARITH.ALL; use IEEE.STD_LOGIC_UNSIGNED.ALL;
+en ty fa is Port ( a : in STD_LOGIC; b : in STD_LOGIC; Cin : in STD_LOGIC; S : out STD_LOGIC; Co : out STD_LOGIC); end
+fa; architecture Behavioral of fa is begin s <= a xor b xor Cin; co <= (a and b) or (b and Cin) or (a and Cin); end
+Behavioral;
+
+2. 4-Bit ALU
+library IEEE; use IEEE.STD_LOGIC_1164.ALL; use IEEE.NUMERIC_STD.ALL; en ty alu_pro is Port ( a, b : in
+STD_LOGIC_VECTOR (3 downto 0); -- 4-bit inputs sel : in STD_LOGIC_VECTOR (2 downto 0); -- 3-bit selec on input op :
+out STD_LOGIC_VECTOR (3 downto 0)); -- 4-bit output end alu_pro; architecture Behavioral of alu_pro is begin process
+(a, b, sel) begin case sel is when "000" => op <= a and b; -- AND when "001" => op <= a or b; -- OR when "010" => op <=
+a xor b; -- XOR when "011" => op <= not (a or b); -- NOR when "100" => op <= a xnor b; - XNOR when "101" => op <= a
+nand b; - -- NAND when "110" => op <= std_logic_vector(signed(a) + signed(b));-- Addi on when "111" => op <=
+std_logic_vector(signed(a) - signed(b));-- Subtrac on when others => op <= (others => '0'); -- Default case end case; end
+process; end Behavioral;
+
+3. Universal Shi Register Design
+library IEEE; use IEEE.STD_LOGIC_1164.ALL; en ty usr is Port( clk, rst : in std_logic; s : in std_logic_vector(3 downto 0);
+m : in std_logic_vector(1 downto 0); y : out std_logic_vector(3 downto 0) ); end usr; architecture Behavioral of usr is
+signal t : std_logic_vector(3 downto 0); begin process(clk, rst) begin if rst = '1' then y <= "0000"; elsif clk'event and clk =
+'1' then case m is when "00" => -- SISO t(3) <= s(0); t(2) <= t(3); t(1) <= t(2); t(0) <= t(1); y(0) <= t(0); when "01" => --
+SIPO t(3) <= s(0); t(2) <= t(3); t(1) <= t(2); t(0) <= t(1); y <= t; when "10" => -- PIPO t <= s; y <= t; when "11" => -- PISO t
+<= s; t(2) <= t(3); t(1) <= t(2); t(0) <= t(1); y(3) <= t(0); when others => NULL; end case; end if; end process; end
+Behavioral;
+
+4. Mod -N Counter
+library IEEE; use IEEE.STD_LOGIC_1164.ALL; use IEEE.STD_LOGIC_ARITH.ALL; use IEEE.STD_LOGIC_UNSIGNED.ALL;
+en ty mod_n_counter is generic ( N : integer := 10 -- Mod-N value ); port ( clk : in std_logic; rst : in std_logic; count : out
+std_logic_vector(3 downto 0) ); end mod_n_counter; architecture Behavioral of mod_n_counter is signal counter_reg :
+std_logic_vector(3 downto 0) := (others => '0'); begin process(clk, rst) begin if rst = '1' then counter_reg <= (others =>
+'0'); -- Reset counter to 0 elsif rising_edge(clk) then if counter_reg = N - 1 then counter_reg <= (others => '0'); -- Reset
+when reaching N else counter_reg <= counter_reg + 1; -- Increment counter end if; end if; end process; count <=
+counter_reg; -- Output the current count end Behavioral;
